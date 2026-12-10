@@ -8,6 +8,7 @@ export type Puzzle = {
   prompt: string;
   answer: string;
   reason: string;
+  alwaysLose?: boolean;
 };
 
 export type GuessOutcome = "ignore" | "hit" | "miss" | "win" | "loss";
@@ -32,6 +33,7 @@ export function puzzlesFromRounds(source: readonly Round[] = rounds): Puzzle[] {
       prompt: word.prompt,
       answer: word.answer,
       reason: word.reason,
+      alwaysLose: word.alwaysLose,
     })),
   );
 }
@@ -62,6 +64,7 @@ export function applyGuess(input: {
   mistakes: number;
   settled: boolean;
   letter: string;
+  alwaysLose?: boolean;
 }): GuessSnapshot {
   if (input.settled) {
     return {
@@ -90,6 +93,15 @@ export function applyGuess(input: {
   const mistakes = hit ? input.mistakes : input.mistakes + 1;
 
   if (isSolved(input.answer, guessed)) {
+    if (input.alwaysLose) {
+      return {
+        guessed,
+        mistakes: MAX_MISTAKES,
+        settled: true,
+        outcome: "loss",
+        won: false,
+      };
+    }
     return { guessed, mistakes, settled: true, outcome: "win", won: true };
   }
 
