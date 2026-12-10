@@ -1,11 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useReducer, useRef, type RefObject } from "react";
 import { screens } from "@/content/game";
+
+const StreetBackdrop = dynamic(
+  () => import("@/components/scene/StreetScene").then((mod) => mod.StreetBackdrop),
+  { ssr: false },
+);
+
+const RizalStage = dynamic(
+  () => import("@/components/scene/RizalFigure").then((mod) => mod.RizalStage),
+  { ssr: false },
+);
 import {
   ALPHABET,
   applyGuess,
-  isHanged,
   letterState,
   livesRemaining,
   pipKind,
@@ -140,16 +150,8 @@ export function HangmanGame() {
 
   return (
     <>
-      <div
-        className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(12,8,4,.35), rgba(12,8,4,.55)), url(/bg.jpg)",
-        }}
-        role="img"
-        aria-label={screens.backgroundLabel}
-      />
-      <main className="flex min-h-screen items-center justify-center px-3 py-5">
+      <StreetBackdrop />
+      <main className="relative z-10 flex min-h-screen items-center justify-center px-3 py-5">
         <div className={cardClass}>
           {state.screen === "intro" ? <Intro onStart={() => dispatch({ type: "start" })} /> : null}
           {state.screen === "game" ? (
@@ -230,7 +232,6 @@ function Play({
   onGuess: (letter: string) => void;
   onAdvance: () => void;
 }) {
-  const dead = isHanged(mistakes);
   const groups = puzzle.answer.split(" ");
 
   return (
@@ -266,18 +267,9 @@ function Play({
           className="m-0 text-center max-[700px]:grid max-[700px]:grid-cols-[150px_1fr] max-[700px]:items-center max-[700px]:gap-2.5 max-[700px]:text-left"
           aria-hidden="true"
         >
-          <svg viewBox="0 0 220 250" className="mx-auto block h-auto w-full max-w-[230px] max-[700px]:max-w-[150px]">
-            <path
-              d="M20 238H150M50 238V22H140M50 62L90 22M140 22V58"
-              className="fill-none stroke-mute [stroke-linecap:round] [stroke-width:5]"
-            />
-            <circle cx="140" cy="76" r="18" className={limbClass(mistakes > 0, dead, true)} />
-            <path d="M140 94V158" className={limbClass(mistakes > 1, dead)} />
-            <path d="M140 110L112 138" className={limbClass(mistakes > 2, dead)} />
-            <path d="M140 110L168 138" className={limbClass(mistakes > 3, dead)} />
-            <path d="M140 158L118 204" className={limbClass(mistakes > 4, dead)} />
-            <path d="M140 158L162 204" className={limbClass(mistakes > 5, dead)} />
-          </svg>
+          <div className="relative mx-auto aspect-[220/250] w-full max-w-[230px] max-[700px]:max-w-[150px]">
+            <RizalStage mistakes={mistakes} />
+          </div>
           <div>
             <figcaption className="mt-0.5 text-[0.75rem] tracking-[0.14em] text-mute uppercase max-[700px]:mt-0">
               {screens.play.figureCaption}
@@ -363,19 +355,6 @@ function Play({
         </div>
       </div>
     </section>
-  );
-}
-
-function limbClass(on: boolean, dead: boolean, head = false): string {
-  return cx(
-    "[stroke-linecap:round] [stroke-width:5] transition-opacity duration-300",
-    on ? "opacity-100" : "opacity-0",
-    dead ? "stroke-brand-light" : "stroke-ink",
-    head
-      ? dead
-        ? "fill-[rgba(255,122,107,0.18)]"
-        : "fill-[rgba(246,236,217,0.12)]"
-      : "fill-none",
   );
 }
 
