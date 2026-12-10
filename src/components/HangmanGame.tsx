@@ -72,6 +72,7 @@ function reducer(state: GameState, action: Action): GameState {
         mistakes: state.mistakes,
         settled: state.settled,
         letter: action.letter,
+        alwaysLose: puzzle.alwaysLose,
       });
       if (next.outcome === "ignore") return state;
       const results = state.results.slice();
@@ -351,7 +352,11 @@ function Play({
                   won ? "text-ok" : "text-brand-light",
                 )}
               >
-                {won ? screens.play.winVerdict : screens.play.lossVerdict(puzzle.answer)}
+                {won
+                  ? screens.play.winVerdict
+                  : index === total - 1
+                    ? screens.play.finalLossVerdict
+                    : screens.play.lossVerdict(puzzle.answer)}
               </div>
               <div className={`${eyebrowClass} mt-2.5 mb-1`}>{screens.play.reasonEyebrow}</div>
               <p className="mb-4 max-w-[58ch]">{puzzle.reason}</p>
