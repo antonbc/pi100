@@ -9,7 +9,7 @@ export const site = {
   lang: "fil",
   title: "HANG! Bayaning si Rizal at ang Bayaning Walang Mukha",
   description:
-    "A Filipino-language hangman word game played over seven words in three rounds. Each word is a clue about everyday heroes versus the single famous hero, and a short explanation appears after every word, win or lose. A weathered street of wooden houses with a Coca-Cola kiosk is the backdrop, with a faceless hangman figure on a gallows. Also known as Hang Bayaning si Rizal, a salitaan or word-guessing game.",
+    "A Filipino-language hangman word game played over eight words in three rounds. Each word is a clue about everyday heroes versus the single famous hero, and a short explanation appears after every word, win or lose. A weathered street of wooden houses with a Coca-Cola kiosk is the backdrop, with a faceless hangman figure on a gallows. Also known as Hang Bayaning si Rizal, a salitaan or word-guessing game.",
 } as const;
 
 export type TextPart = {
@@ -29,7 +29,7 @@ export const screens = {
     rules: [
       [
         { text: "May " },
-        { text: "7 salita", strong: true },
+        { text: "8 salita", strong: true },
         { text: " sa " },
         { text: "3 round", strong: true },
         { text: ". Hulaan ang bawat salita mula sa palatandaan." },
@@ -59,6 +59,7 @@ export const screens = {
     reasonEyebrow: "Ang rason",
     winVerdict: "NAHULAAN MO!",
     lossVerdict: (answer: string) => `HINDI NAHULAAN. ANG SAGOT AY ${answer}.`,
+    finalLossVerdict: "Hindi kailangan ang sagot ay Jose Rizal.",
     nextWord: "SUSUNOD NA SALITA",
     finish: "TAPUSIN",
     roundLabel: (round: number, wordNumber: number, total: number) =>
@@ -82,6 +83,7 @@ export type Word = {
   prompt: string;
   answer: string;
   reason: string;
+  alwaysLose?: boolean;
 };
 
 export type Round = {
@@ -150,6 +152,14 @@ export const rounds: Round[] = [
         answer: "SAMBAYANAN",
         reason:
           "Ang kasaysayan ay hindi lamang binubuo ng mga kilalang bayani at personalidad. Ito ay ibinubuo ng milyun-milyong ordinaryong mamamayang kumikilos, nagsasakripisyo, at lumalaban para sa pagbabago. Sila ang bumubuo sa sambayanang hindi lamang saksi sa kasaysayan kundi aktibong lumilikha nito.",
+      },
+      {
+        prompt:
+          "Pangalanan ang bayaning karaniwang unang pumapasok sa isip ng isang Pilipino kapag tinanong kung sino ang kanilang kilalang bayani.",
+        answer: "JOSE RIZAL",
+        reason:
+          "Lahat tayo ay may kakayahang maging bayani, at hindi lang dapat nakasalalay sa isang hinahangaang tao na magiging solusyon sa ating bulok na sistema. Sama-sama tayong maging bayani ng ating kinabukasan.",
+        alwaysLose: true,
       },
     ],
   },
