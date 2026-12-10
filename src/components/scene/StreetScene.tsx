@@ -306,9 +306,9 @@ function Street() {
   );
 }
 
-export function StreetBackdrop() {
+export function StreetBackdrop({ label = screens.backgroundLabel }: { label?: string }) {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0" role="img" aria-label={screens.backgroundLabel}>
+    <div className="pointer-events-none fixed inset-0 z-0" role="img" aria-label={label}>
       <SceneBoundary>
         <Canvas
           className="h-full w-full"

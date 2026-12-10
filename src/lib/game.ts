@@ -5,9 +5,12 @@ export const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 export type Puzzle = {
   round: number;
   title: string;
+  titleEn: string;
   prompt: string;
+  promptEn: string;
   answer: string;
   reason: string;
+  reasonEn: string;
 };
 
 export type GuessOutcome = "ignore" | "hit" | "miss" | "win" | "loss";
@@ -29,9 +32,12 @@ export function puzzlesFromRounds(source: readonly Round[] = rounds): Puzzle[] {
     round.words.map((word) => ({
       round: roundIndex + 1,
       title: round.title,
+      titleEn: round.titleEn,
       prompt: word.prompt,
+      promptEn: word.promptEn,
       answer: word.answer,
       reason: word.reason,
+      reasonEn: word.reasonEn,
     })),
   );
 }
