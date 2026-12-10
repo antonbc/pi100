@@ -83,7 +83,7 @@ export type Word = {
   prompt: string;
   answer: string;
   reason: string;
-  alwaysLose?: boolean;
+  alwaysWrong?: boolean;
 };
 
 export type Round = {
@@ -159,7 +159,7 @@ export const rounds: Round[] = [
         answer: "JOSE RIZAL",
         reason:
           "Lahat tayo ay may kakayahang maging bayani, at hindi lang dapat nakasalalay sa isang hinahangaang tao na magiging solusyon sa ating bulok na sistema. Sama-sama tayong maging bayani ng ating kinabukasan.",
-        alwaysLose: true,
+        alwaysWrong: true,
       },
     ],
   },

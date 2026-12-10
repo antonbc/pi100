@@ -8,7 +8,7 @@ export type Puzzle = {
   prompt: string;
   answer: string;
   reason: string;
-  alwaysLose?: boolean;
+  alwaysWrong?: boolean;
 };
 
 export type GuessOutcome = "ignore" | "hit" | "miss" | "win" | "loss";
@@ -33,7 +33,7 @@ export function puzzlesFromRounds(source: readonly Round[] = rounds): Puzzle[] {
       prompt: word.prompt,
       answer: word.answer,
       reason: word.reason,
-      alwaysLose: word.alwaysLose,
+      alwaysWrong: word.alwaysWrong,
     })),
   );
 }
@@ -64,7 +64,7 @@ export function applyGuess(input: {
   mistakes: number;
   settled: boolean;
   letter: string;
-  alwaysLose?: boolean;
+  alwaysWrong?: boolean;
 }): GuessSnapshot {
   if (input.settled) {
     return {
@@ -89,19 +89,10 @@ export function applyGuess(input: {
 
   const guessed = new Set(input.guessed);
   guessed.add(letter);
-  const hit = input.answer.includes(letter);
+  const hit = !input.alwaysWrong && input.answer.includes(letter);
   const mistakes = hit ? input.mistakes : input.mistakes + 1;
 
-  if (isSolved(input.answer, guessed)) {
-    if (input.alwaysLose) {
-      return {
-        guessed,
-        mistakes: MAX_MISTAKES,
-        settled: true,
-        outcome: "loss",
-        won: false,
-      };
-    }
+  if (!input.alwaysWrong && isSolved(input.answer, guessed)) {
     return { guessed, mistakes, settled: true, outcome: "win", won: true };
   }
 
@@ -122,9 +113,10 @@ export function letterState(
   answer: string,
   guessed: ReadonlySet<string>,
   letter: string,
+  alwaysWrong = false,
 ): LetterState {
   if (!guessed.has(letter)) return "open";
-  return answer.includes(letter) ? "hit" : "miss";
+  return !alwaysWrong && answer.includes(letter) ? "hit" : "miss";
 }
 
 export function pipKind(result: boolean | null, current: boolean): PipKind {

@@ -72,7 +72,7 @@ function reducer(state: GameState, action: Action): GameState {
         mistakes: state.mistakes,
         settled: state.settled,
         letter: action.letter,
-        alwaysLose: puzzle.alwaysLose,
+        alwaysWrong: puzzle.alwaysWrong,
       });
       if (next.outcome === "ignore") return state;
       const results = state.results.slice();
@@ -301,7 +301,7 @@ function Play({
               <div key={`${part}-${groupIndex}`} className="flex flex-nowrap gap-[5px]">
                 {[...part].map((letter, letterIndex) => {
                   const known = settled || guessed.has(letter);
-                  const missed = settled && !guessed.has(letter);
+                  const missed = settled && (puzzle.alwaysWrong || !guessed.has(letter));
                   return (
                     <div
                       key={`${letter}-${letterIndex}`}
@@ -321,7 +321,7 @@ function Play({
           {settled ? null : (
             <div className="flex flex-wrap gap-1.5" role="group" aria-label={screens.play.keysLabel}>
               {ALPHABET.map((letter) => {
-                const status = letterState(puzzle.answer, guessed, letter);
+                const status = letterState(puzzle.answer, guessed, letter, puzzle.alwaysWrong);
                 return (
                   <button
                     key={letter}
